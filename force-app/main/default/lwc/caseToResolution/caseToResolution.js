@@ -6,7 +6,11 @@ export default class CaseToResolution extends LightningElement {
   @track events = [];
   @wire(MessageContext) ctx;
   connectedCallback() {
-    subscribe(this.ctx, CASE_THREAD, (m) => { this.events = [...this.events, m]; });
+    subscribe(this.ctx, CASE_THREAD, (m) => {
+      this.events = [...this.events, m];
+    });
   }
-  async refresh() { this.events = await getThread(); }
+  async refresh() {
+    this.events = await getThread();
+  }
 }

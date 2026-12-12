@@ -7,7 +7,10 @@
         <c-omnichannel-hub></c-omnichannel-hub>
       </template>
       <template if:false={consentGranted}>
-        <c-empty-state-wrap message="Consent required to view insights."></c-empty-state-wrap>
+        <c-empty-state-wrap
+          heading="Insights unavailable"
+          description="Consent required to view insights."
+        ></c-empty-state-wrap>
       </template>
     </div>
   </lightning-card>

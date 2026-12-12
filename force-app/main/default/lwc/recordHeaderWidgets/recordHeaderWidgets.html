@@ -8,7 +8,7 @@
             <p class={slaClass}>{slaText}</p>
           </template>
           <template lwc:else>
-            <lightning-illustration variant="no_data:desert" size="extra-small"></lightning-illustration>
+            <lightning-illustration illustration-name="empty:desert" size="small"></lightning-illustration>
             <p class="slds-text-color_weak">No deadline set</p>
           </template>
         </div>
@@ -21,7 +21,7 @@
             <p>{healthScore}/100 {healthWord}</p>
           </template>
           <template lwc:else>
-            <lightning-illustration variant="no_data:desert" size="extra-small"></lightning-illustration>
+            <lightning-illustration illustration-name="empty:desert" size="small"></lightning-illustration>
             <p class="slds-text-color_weak">No score yet</p>
           </template>
         </div>

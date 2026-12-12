@@ -1,5 +1,9 @@
 # practicelwc repo state (inspection only)
 
+> Rename note (2026-12-12): the GitHub repo is now `prakash426/lwc-dojo`
+> (project name LWC Dojo). References to `practicelwc` below are historical
+> and describe the repo as inspected on 2026-11-07.
+
 Inspected: 2026-11-07. Workspace was NOT modified. All inspection done on a
 fresh clone at `/tmp/practicelwc` of `https://github.com/prakash426/practicelwc`.
 
@@ -14,13 +18,13 @@ fresh clone at `/tmp/practicelwc` of `https://github.com/prakash426/practicelwc`
 
 Default branch on remote: `main` (`refs/remotes/origin/HEAD -> origin/main`).
 
-| Branch | Head | Date | Files | Notes |
-|---|---|---|---|---|
-| `main` | `d29c5e2` | 2021-05-27 | 1 | STALE STUB. Only `README.md` ("# practicelwc / LWC Practice Project"). Initial commit only. |
-| `master` | `faf3e21` | 2021-05-27 | 57 | Full SFDX project. Base for all other work. Default README is the stock SFDX template. |
-| `barcelona` | `f893999` | 2021-05-30 | 61 | `master` + `lwc/barcelona` component (background image demo). |
-| `pawankalyan` | `65d7c7b` | 2021-05-27 | 57 | `master` + 2 merged PRs (#1, #2, both master->pawankalyan). Content-equal to master. |
-| `multiSelectPickList` | `77af6f4` | 2021-08-04 | 83 | RICHEST branch. `barcelona` + `account`, `learnEventCmpMaster`, `sushanthCmp`, `ContactController`, `BusinessUseCases` aura app, formula-field notes. Latest activity in repo. |
+| Branch                | Head      | Date       | Files | Notes                                                                                                                                                                          |
+| --------------------- | --------- | ---------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `main`                | `d29c5e2` | 2021-05-27 | 1     | STALE STUB. Only `README.md` ("# practicelwc / LWC Practice Project"). Initial commit only.                                                                                    |
+| `master`              | `faf3e21` | 2021-05-27 | 57    | Full SFDX project. Base for all other work. Default README is the stock SFDX template.                                                                                         |
+| `barcelona`           | `f893999` | 2021-05-30 | 61    | `master` + `lwc/barcelona` component (background image demo).                                                                                                                  |
+| `pawankalyan`         | `65d7c7b` | 2021-05-27 | 57    | `master` + 2 merged PRs (#1, #2, both master->pawankalyan). Content-equal to master.                                                                                           |
+| `multiSelectPickList` | `77af6f4` | 2021-08-04 | 83    | RICHEST branch. `barcelona` + `account`, `learnEventCmpMaster`, `sushanthCmp`, `ContactController`, `BusinessUseCases` aura app, formula-field notes. Latest activity in repo. |
 
 No tags, no releases, no `LICENSE`/`COPYING`/`NOTICE` on ANY branch (checked via
 `git ls-tree` grep on all five branches).

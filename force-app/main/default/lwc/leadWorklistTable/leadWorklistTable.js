@@ -7,7 +7,7 @@ import getNewLeads from '@salesforce/apex/LeadController.getNewLeads';
 
 const ACTIONS = [
   { label: 'View', name: 'view' },
-  { label: 'New Task', name: 'newTask' }
+  { label: 'New Task', name: 'newTask' },
 ];
 
 const COLUMNS = [
@@ -15,7 +15,7 @@ const COLUMNS = [
   { label: 'Company', fieldName: 'Company', type: 'text' },
   { label: 'Status', fieldName: 'Status', type: 'text' },
   { label: 'Email', fieldName: 'Email', type: 'email' },
-  { type: 'action', typeAttributes: { rowActions: ACTIONS } }
+  { type: 'action', typeAttributes: { rowActions: ACTIONS } },
 ];
 
 export default class LeadWorklistTable extends NavigationMixin(LightningElement) {
@@ -51,13 +51,13 @@ export default class LeadWorklistTable extends NavigationMixin(LightningElement)
     if (name === 'view') {
       this[NavigationMixin.Navigate]({
         type: 'standard__recordPage',
-        attributes: { recordId: row.Id, actionName: 'view' }
+        attributes: { recordId: row.Id, actionName: 'view' },
       });
     } else if (name === 'newTask') {
       try {
         await createRecord({
           apiName: 'Task',
-          fields: { Subject: `Follow up with ${row.Name}`, WhoId: row.Id, Status: 'Not Started' }
+          fields: { Subject: `Follow up with ${row.Name}`, WhoId: row.Id, Status: 'Not Started' },
         });
         this.dispatchEvent(
           new ShowToastEvent({ title: 'Task created', message: `Follow-up for ${row.Name}`, variant: 'success' })

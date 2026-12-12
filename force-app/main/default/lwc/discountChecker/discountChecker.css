@@ -1,3 +1,12 @@
-.badge-eligible { background-color: #2e844a; color: #fff; }
-.badge-blocked { background-color: #c23934; color: #fff; }
-.rule-list { list-style: none; padding-left: 0; }
+.badge-eligible {
+  background-color: #2e844a;
+  color: #fff;
+}
+.badge-blocked {
+  background-color: #c23934;
+  color: #fff;
+}
+.rule-list {
+  list-style: none;
+  padding-left: 0;
+}

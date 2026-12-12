@@ -19,7 +19,7 @@ export default class KnowledgeFinder extends LightningElement {
   // lwc:on event map (GA v66 pattern): one map object instead of
   // parallel if:true handler chains.
   resultHandlers = {
-    click: this.handleResultClick.bind(this)
+    click: this.handleResultClick.bind(this),
   };
 
   debouncedSearch = debounce((value) => {

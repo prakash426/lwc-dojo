@@ -1,10 +1,56 @@
 # 17. Flow Handoff: Quote-to-Approval Flow
 
-Business scenario I1: a rep edits quote fields on the record, previews client-side discount math, and jumps into a screen flow with context via the nav-to-flow one-liner (`standard__flow` + `flow__`-prefixed state). A companion LWC local flow action computes discount totals inside the flow with no server round trip.
+Level: Intermediate. Time: 2h. API v67. Branch: `project/17-flow-handoff`.
+Prereq: project 11 (reuses `Approval_Request__c`).
 
-- Bundles: `flowHandoff` (record-edit-form, getRecord preview, nav-to-flow, Builder design props), `discountFlowAction` (lightning__FlowAction local action, input/output contract)
-- Apex: `QuoteApprovalService.createApprovalRequest` (creates the Pending request the flow approves) + test (3 tests)
-- Jest: action contract (valid math, 0-100 clamp, non-numeric guard)
-- Concepts: nav-to-flow, LWC local flow actions, record-edit-form, design attributes
-- Branch: `project/17-flow-handoff`
-- Depends on: project 11 `Approval_Request__c` object
+Business scenario I1: a rep edits quote fields on the record, previews
+client-side discount math, and jumps into a screen flow with context.
+Persona: sales rep.
+
+## What you build
+
+`flowHandoff` (record-edit-form, `getRecord` preview, nav-to-flow one-liner
+via `standard__flow` plus `flow__`-prefixed state, Builder design props)
+plus `discountFlowAction`, an LWC local flow action
+(`lightning__FlowAction`) that computes discount totals inside the flow with
+no server round trip. `QuoteApprovalService.createApprovalRequest` creates
+the Pending request the flow approves.
+
+## Concepts
+
+| Concept                      | Where you meet it                      |
+| ---------------------------- | -------------------------------------- |
+| Nav-to-flow one-liner        | `standard__flow` + `flow__` state keys |
+| LWC local flow actions       | Client-side flow logic, no Apex call   |
+| Action input/output contract | Tested like an API boundary            |
+| Record edit form             | Prefilled context for the flow         |
+
+## Setup
+
+Deploy both bundles plus `QuoteApprovalService.cls`. Then build the screen
+flow declaratively in Setup (no flows ship in `force-app` yet): add the
+`discountFlowAction` local action, expose an input for the discount, and
+note its API name in the component's design props.
+
+## Tasks
+
+- [ ] Open the flow prefilled from the record context.
+- [ ] Compute discount math in-flow with zero Apex calls.
+- [ ] Create the Pending approval request for the flow to decide.
+- [ ] Clamp 0-100 and guard non-numeric input in the action.
+
+## Acceptance
+
+- Flow opens prefilled; math is instant and server-free; request created.
+- Jest covers the action contract (valid math, clamp, non-numeric guard);
+  Apex tests cover request creation (3 tests).
+
+## Stretch goals
+
+- Ship the screen flow as metadata in `force-app/main/default/flows`.
+- Add a second local action for tax math.
+
+## Demo
+
+Record record-to-flow handoff as `images/demo/level-2-flow-handoff.gif`
+(placeholder until then).

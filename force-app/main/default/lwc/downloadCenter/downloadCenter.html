@@ -9,12 +9,7 @@
       ></lightning-button>
     </div>
     <template lwc:if={hasRows}>
-      <lightning-datatable
-        key-field="Id"
-        data={projects}
-        columns={columns}
-        hide-checkbox-column
-      ></lightning-datatable>
+      <lightning-datatable key-field="Id" data={projects} columns={columns} hide-checkbox-column></lightning-datatable>
     </template>
     <template lwc:elseif={hasError}>
       <c-error-panel errors={error}></c-error-panel>
@@ -23,7 +18,7 @@
       <c-empty-state-wrap
         heading="No projects"
         description="Create a project first, then export."
-        illustration-name="empty:no_data"
+        illustration-name="empty:desert"
       ></c-empty-state-wrap>
     </template>
     <template lwc:else>

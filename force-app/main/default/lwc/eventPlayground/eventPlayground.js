@@ -3,7 +3,7 @@ import { getRecords } from 'lightning/uiRecordApi';
 
 const SAMPLE = [
   { id: 's1', name: 'Lobby Refit', status: 'New', note: 'Click to preview.' },
-  { id: 's2', name: 'Warehouse Rack', status: 'In Progress', note: 'Click to preview.' }
+  { id: 's2', name: 'Warehouse Rack', status: 'In Progress', note: 'Click to preview.' },
 ];
 
 export default class EventPlayground extends LightningElement {
@@ -20,7 +20,7 @@ export default class EventPlayground extends LightningElement {
     if (!this.recordIds?.length) return undefined;
     return this.recordIds.map((id) => ({
       recordIds: [id],
-      fields: ['Project__c.Name', 'Project__c.Status__c']
+      fields: ['Project__c.Name', 'Project__c.Status__c'],
     }));
   }
 
@@ -32,7 +32,7 @@ export default class EventPlayground extends LightningElement {
         name: r.result.fields.Name?.value ?? 'Unnamed',
         status: r.result.fields.Status__c?.value ?? 'New',
         note: 'Loaded via getRecords.',
-        draft: this.drafts[this.recordIds[i]] ?? ''
+        draft: this.drafts[this.recordIds[i]] ?? '',
       }));
     }
     return SAMPLE.map((r) => ({ ...r, draft: this.drafts[r.id] ?? '' }));

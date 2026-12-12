@@ -26,6 +26,7 @@ export function debounce(fn, delay = 300) {
   let timerId;
   const debounced = function (...args) {
     clearTimeout(timerId);
+    // eslint-disable-next-line @lwc/lwc/no-async-operation -- trailing-edge debounce requires a timer
     timerId = setTimeout(() => fn.apply(this, args), delay);
   };
   debounced.cancel = () => clearTimeout(timerId);
@@ -40,9 +41,7 @@ export function buildCsv(rows, columns) {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const header = columns.map((c) => esc(c.label ?? c.fieldName)).join(',');
-  const lines = (rows ?? []).map((r) =>
-    columns.map((c) => esc(r[c.fieldName])).join(',')
-  );
+  const lines = (rows ?? []).map((r) => columns.map((c) => esc(r[c.fieldName])).join(','));
   return [header, ...lines].join('\n');
 }
 
@@ -59,6 +58,7 @@ export function downloadBlob(content, filename, mimeType = 'text/plain') {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
+  // eslint-disable-next-line @lwc/lwc/no-async-operation -- deferred object-URL cleanup
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return url;
 }

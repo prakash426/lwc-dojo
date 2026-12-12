@@ -1,8 +1,10 @@
 {
+  "root": { "selector": { "css": "c-cpq-lite-wizard" } },
   "elements": [
     { "name": "nextButton", "selector": { "css": "lightning-button[data-action='next']" }, "type": "clickable" },
+    { "name": "backButton", "selector": { "css": "lightning-button[data-action='back']" }, "type": "clickable" },
     { "name": "totalLabel", "selector": { "css": "[data-testid='quote-total']" }, "type": "basic" },
-    { "name": "approveButton", "selector": { "css": "lightning-button[data-action='approve']" }, "type": "clickable" }
-  ],
-  "root": { "selector": { "css": "c-cpq-lite-wizard" } }
+    { "name": "approveButton", "selector": { "css": "lightning-button[data-action='approve']" }, "type": "clickable" },
+    { "name": "bundleGrid", "selector": { "css": "lightning-tree-grid" }, "type": "basic" }
+  ]
 }

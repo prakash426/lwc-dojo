@@ -1,4 +1,7 @@
-# PracticeLWC forceignore: keep TypeScript authoring sources out of deploys.
-**/*.ts
+# LWC Dojo forceignore: keep authoring-only sources out of deploys.
+# TS authoring sources (project 24): deploy the compiled JS only.
+force-app/**/*.ts
+# UTAM page objects are test metadata, not org metadata.
 **/*.utam.json
+# UTAM lane (WebdriverIO specs + config); runs outside the org.
 utam/**

@@ -7,13 +7,29 @@
         <lightning-output-field field-name="Subject"></lightning-output-field>
         <lightning-output-field field-name="Status"></lightning-output-field>
       </lightning-record-view-form>
-      <lightning-textarea label="Work notes (draft-safe)" value={draftNotes} onchange={handleNotes}></lightning-textarea>
+      <lightning-textarea
+        label="Work notes (draft-safe)"
+        value={draftNotes}
+        onchange={handleNotes}
+      ></lightning-textarea>
       <lightning-input type="file" label="Photo evidence" accept="image/*" onchange={handlePhoto}></lightning-input>
+      <template lwc:if={photoName}><p class="slds-text-body_small">Attached: {photoName}</p></template>
       <div class="slds-m-top_small">
         <lightning-button label="Save draft" onclick={saveDraft}></lightning-button>
-        <lightning-button label="Sync now" variant="brand" class="slds-m-left_small" onclick={syncNow} disabled={isOffline}></lightning-button>
+        <lightning-button
+          label="Sync now"
+          variant="brand"
+          class="slds-m-left_small"
+          onclick={syncNow}
+          disabled={isOffline}
+        ></lightning-button>
       </div>
-      <template lwc:if={conflict}><p class="slds-text-color_error slds-m-top_small">Conflict: server changed since draft. <lightning-button label="Keep mine" onclick={keepMine}></lightning-button> <lightning-button label="Take server" onclick={takeServer}></lightning-button></p></template>
+      <template lwc:if={conflict}
+        ><p class="slds-text-color_error slds-m-top_small">
+          Conflict: server changed since draft.
+          <lightning-button label="Keep mine" onclick={keepMine}></lightning-button>
+          <lightning-button label="Take server" onclick={takeServer}></lightning-button></p
+      ></template>
       <p class="slds-text-body_small slds-m-top_small">Queued drafts: {queueCount}</p>
     </div>
   </lightning-card>

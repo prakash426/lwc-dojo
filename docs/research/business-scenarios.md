@@ -10,6 +10,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 ## Level 1 — Beginner
 
 ### B1. Web-to-Lead Capture + Lead Worklist
+
 - **Persona:** SDR / inside sales rep at an SMB (e.g. home-improvement seller hitting a lead plateau).
 - **Pain:** Leads captured in spreadsheets and web forms with no dedupe, no routing, no follow-up tracking; manual copy between marketing and sales. Sphere Inc. case study client saw stagnant lead generation until Sales Cloud migration, then +50% leads.
 - **Objects involved:** Lead, Campaign, CampaignMember, Task, Account/Contact (on conversion).
@@ -18,6 +19,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Trailhead parallel:** Admin Beginner (objects, security, Flow), "Build a Data Model" patterns.
 
 ### B2. Knowledge-Centered Case Self-Help Finder
+
 - **Persona:** Customer + support agent.
 - **Pain:** Customers file tickets for answered questions; agents search siloed spreadsheets and legacy DBs. Service Cloud write-ups cite overloaded agents and fragmented history as the top pain.
 - **Objects involved:** Case, Knowledge__kav (Lightning Knowledge), Contact, Account.
@@ -26,6 +28,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Interview-scenario parallel:** LearnFrenzy LWC Scenario 2 (file upload + file display component interaction).
 
 ### B3. Donation / Fit-Out Project Intake Form
+
 - **Persona:** Operations coordinator (real-estate / nonprofit style intake).
 - **Pain:** Intake via email + spreadsheets; no consolidated view. PASHA Property Management ran 1,000+ CAPEX/fit-out projects across 30+ properties this way before moving to one Salesforce backbone.
 - **Objects involved:** Custom `Project__c`, Contact, ContentDocument (attachments).
@@ -37,6 +40,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 ## Level 2 — Intermediate
 
 ### I1. Discount / Spend Approval Workflow
+
 - **Persona:** Sales rep + sales manager + finance approver.
 - **Pain:** Discounts approved over email; no audit trail; margin leakage. CPQ case studies (Achieva/Japanese manufacturer, CloudCache oil & gas) repeatedly cite inconsistent discounting and missing approval workflows as the trigger.
 - **Objects involved:** Opportunity, OpportunityLineItem / Quote, Pricebook2, custom `Approval_Request__c` or standard Approval Process + `ProcessInstance`.
@@ -45,6 +49,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Real LWC pattern:** "Check Discount Eligibility" button -> Apex -> instant LWC message (NareshIT LWC+Apex example).
 
 ### I2. Service Console Agent Workspace (360-Degree View)
+
 - **Persona:** Contact-center agent handling chat/email/phone/portal cases.
 - **Pain:** No unified case history; tab-switching across systems; repetitive clicks. Standard Service Cloud pain table: "reps lack a comprehensive understanding of a user and must rely on several resources," causing long waits and low CSAT.
 - **Objects involved:** Case, Contact, Account, Asset, Entitlement, Knowledge, Task/Activity, ChatTranscript.
@@ -53,6 +58,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Interview-scenario parallel:** LearnFrenzy LWC Scenario 1 (LMS sender/receiver) + Scenario 5 (custom notifications).
 
 ### I3. Customer / Partner Community Portal (Experience Cloud)
+
 - **Persona:** Partner sales rep / customer self-service user (e.g. Xsight Labs partner portal; AES financial client portal; Prosci web-store-to-portal integration).
 - **Pain:** Partners email proposals and progress reports; customers wait days for access provisioning; no shared file/case visibility.
 - **Objects involved:** Account, Contact, Case, Opportunity (deal registration), ContentDocument, custom `Project_Proposal__c` / `Project_Report__c`.
@@ -65,6 +71,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 ## Level 3 — Advanced
 
 ### A1. CPQ Lite — Guided Quoting with Product & Pricing Rules
+
 - **Persona:** AE / quoting specialist (manufacturing, HVAC, oil & gas).
 - **Pain:** Excel quoting with errors, wrong price books, unapproved discounts, slow quote-to-order cycle. Girikon case: CPQ had to replicate and then standardize an Excel sheet; eConnectT case: branch-based defaulting of price book, currency, language, templates was missing.
 - **Objects involved:** Opportunity, Quote, QuoteLineItem, Product2, Pricebook2/PricebookEntry, custom `Pricing_Rule__c` / `Product_Rule__c`, Approval (Advanced Approvals).
@@ -73,6 +80,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Evidence:** Rithom commercial-HVAC (custom asset-based preventative-maintenance quoting); Achieva (2,000+ products, 50+ product rules, 25+ pricing rules, guided selling); AppExchange CPQ use-case table (quote generation + approval + analytics dashboards).
 
 ### A2. Field Service — Work Orders, Scheduling & Mobile
+
 - **Persona:** Dispatcher + mobile field technician + customer awaiting service.
 - **Pain:** Separate CRM and field systems; QuickBooks as finance silo; repeat visits and travel waste. HVAC transformation: 20-30% productivity gain, 5-20% fewer repeat visits, 5-30% less travel after unification.
 - **Objects involved:** WorkOrder, WorkOrderLineItem, ServiceAppointment, ServiceResource, ServiceTerritory, Asset, OperatingHours, Case, Account.
@@ -81,6 +89,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Evidence:** Rithom HVAC (custom mobile app for techs); CRMIT global-manufacturing FSL + Service + Community solution; QA guide to FSL (Cases/Accounts/Contacts + work orders + appointments + inventory in one lifecycle).
 
 ### A3. Real-Time Operational Analytics Dashboard
+
 - **Persona:** Capacity planner / ops analyst (Azercosmos-style satellite ops; retail ops).
 - **Pain:** Legacy report takes 10-15 minutes per run, single-threaded, no customization. Azercosmos rebuild: 120x faster (5 seconds), dynamic sizing, textured graphs, schedulable PDF email delivery.
 - **Objects involved:** Custom telemetry/capacity objects (e.g. `Transponder_Group__c`), Case/Asset aggregates, Report/Dashboard subscriptions, ContentDocument (PDF output).
@@ -93,6 +102,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 ## Level 4 — Architect
 
 ### R1. Multi-Brand Identity, Consent & Portal at Scale (3M+ Identities)
+
 - **Persona:** Platform architect + privacy officer + B2B app teams (E.ON: 33M customers, 30+ countries).
 - **Pain:** Fragmented identity across B2B apps; no data segregation between brands; consent model failing GDPR; no adoption telemetry.
 - **Objects involved:** Account, Contact, User, custom `Consent__c` / `Identity_Event__c`, Experience Cloud sites, Shield event logs.
@@ -101,6 +111,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Evidence:** Nubessom E.ON story (Identity + Experience Cloud + Shield + MuleSoft + Twilio; 3M+ identities; GDPR-compliant consent; Identity API).
 
 ### R2. EX-Rated Offline Field Workbench with External Telemetry (Oil & Gas)
+
 - **Persona:** Field technician in hazardous/explosive (EX-rated) zones + reliability engineer.
 - **Pain:** Paper/legacy checks on critical equipment; missed early-failure signals; no link between field readings and trending systems.
 - **Objects involved:** Service Cloud Cases, FSL WorkOrder/ServiceAppointment/Asset, custom `Equipment_Check__c` / `Parameter_Reading__c`, external PI Vision historian (integration).
@@ -109,6 +120,7 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 - **Evidence:** Nubessom oil & gas Operator Work Bench programme (Service Cloud + FSL in single EX-rated mobile app; PI Vision integration).
 
 ### R3. Omnichannel Support Hub + Lead/Portfolio Routing + Deal Intelligence
+
 - **Persona:** Enterprise architect spanning Sales + Service + Community + Data (utilities/telecom scale).
 - **Pain:** Misrouted leads, no referral crediting, flooded agent inboxes, blind community behavior, margin risk invisible at approval time.
 - **Objects involved:** Lead, Account, Opportunity, Case, Experience Cloud activity (`Community_Activity__c` style custom object), DealHub/DealRoom custom objects, Einstein Bot transcripts.
@@ -120,20 +132,20 @@ Trailhead defines the level model used below: **Beginner** = typically out-of-bo
 
 ## Scenario x Level Matrix
 
-| Scenario | Level | Core clouds |
-|---|---|---|
-| Web-to-Lead + worklist | Beginner | Sales Cloud |
-| Knowledge self-help finder | Beginner | Service Cloud / Knowledge |
-| Project intake wizard | Beginner | Platform / Flow |
-| Discount approval inbox | Intermediate | Sales Cloud / Approvals |
-| Agent console workspace | Intermediate | Service Cloud / Omni |
-| Partner/customer portal | Intermediate | Experience Cloud |
-| CPQ Lite guided quoting | Advanced | Revenue Cloud (CPQ) |
-| Field Service + mobile | Advanced | Field Service / Service |
-| Realtime ops dashboard | Advanced | Platform / Analytics |
-| Multi-brand identity + consent | Architect | Identity / Shield / XP |
-| EX-rated offline workbench | Architect | FSL / MuleSoft / IoT |
-| Omnichannel hub + routing | Architect | Sales + Service + XP + Einstein |
+| Scenario                       | Level        | Core clouds                     |
+| ------------------------------ | ------------ | ------------------------------- |
+| Web-to-Lead + worklist         | Beginner     | Sales Cloud                     |
+| Knowledge self-help finder     | Beginner     | Service Cloud / Knowledge       |
+| Project intake wizard          | Beginner     | Platform / Flow                 |
+| Discount approval inbox        | Intermediate | Sales Cloud / Approvals         |
+| Agent console workspace        | Intermediate | Service Cloud / Omni            |
+| Partner/customer portal        | Intermediate | Experience Cloud                |
+| CPQ Lite guided quoting        | Advanced     | Revenue Cloud (CPQ)             |
+| Field Service + mobile         | Advanced     | Field Service / Service         |
+| Realtime ops dashboard         | Advanced     | Platform / Analytics            |
+| Multi-brand identity + consent | Architect    | Identity / Shield / XP          |
+| EX-rated offline workbench     | Architect    | FSL / MuleSoft / IoT            |
+| Omnichannel hub + routing      | Architect    | Sales + Service + XP + Einstein |
 
 ## Sources Inspected
 

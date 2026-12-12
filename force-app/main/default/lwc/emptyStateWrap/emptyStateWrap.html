@@ -1,7 +1,5 @@
 <template>
-  <lightning-empty-state
-    heading={heading}
-    description={description}
-    illustration-name={illustrationName}
-  ></lightning-empty-state>
+  <lightning-empty-state illustration-name={illustrationName} title={heading}>
+    <p slot="description">{description}</p>
+  </lightning-empty-state>
 </template>

@@ -1,14 +1,19 @@
 import { createElement } from '@lwc/engine-dom';
-import { registerApexTestWireAdapter } from '@salesforce/sfdx-lwc-jest';
 import getProjects from '@salesforce/apex/ProjectController.getProjects';
-import DownloadCenter from 'c/downloadCenter';
 
-const getProjectsAdapter = registerApexTestWireAdapter(getProjects);
+jest.mock(
+  '@salesforce/apex/ProjectController.getProjects',
+  () => {
+    const { createApexTestWireAdapter } = require('@salesforce/wire-service-jest-util');
+    return { default: createApexTestWireAdapter(jest.fn()) };
+  },
+  { virtual: true }
+);
+import DownloadCenter from 'c/downloadCenter';
 
 describe('c-download-center', () => {
   afterEach(() => {
     while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
-    getProjectsAdapter.reset();
     jest.restoreAllMocks();
   });
 
@@ -17,7 +22,7 @@ describe('c-download-center', () => {
     Object.defineProperty(URL, 'createObjectURL', { value: createObjectURL, configurable: true });
     const el = createElement('c-download-center', { is: DownloadCenter });
     document.body.appendChild(el);
-    getProjectsAdapter.emit([{ Id: 'a1', Name: 'Lobby', Status__c: 'New', Budget__c: 500 }]);
+    getProjects.emit([{ Id: 'a1', Name: 'Lobby', Status__c: 'New', Budget__c: 500 }]);
     await Promise.resolve();
     el.shadowRoot.querySelector('lightning-button').click();
     await Promise.resolve();
@@ -29,7 +34,7 @@ describe('c-download-center', () => {
   it('disables export when there are no rows', async () => {
     const el = createElement('c-download-center', { is: DownloadCenter });
     document.body.appendChild(el);
-    getProjectsAdapter.emit([]);
+    getProjects.emit([]);
     await Promise.resolve();
     expect(el.shadowRoot.querySelector('lightning-button').disabled).toBe(true);
     expect(el.shadowRoot.querySelector('c-empty-state-wrap')).not.toBeNull();

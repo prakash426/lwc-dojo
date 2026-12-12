@@ -27,6 +27,22 @@ private class ApprovalServiceTest {
             System.assert(ex.getMessage().contains('comments'));
         }
     }
+    @IsTest static void decideRequiresIdAndChoice() {
+        insert makeReq('Pending');
+        Id id = [SELECT Id FROM Approval_Request__c LIMIT 1].Id;
+        try {
+            ApprovalService.decideRequest(null, true, 'x');
+            System.assert(false, 'expected exception for null Id');
+        } catch (AuraHandledException ex) {
+            System.assert(ex.getMessage().contains('required'));
+        }
+        try {
+            ApprovalService.decideRequest(id, null, 'x');
+            System.assert(false, 'expected exception for null decision');
+        } catch (AuraHandledException ex) {
+            System.assert(ex.getMessage().contains('Decision'));
+        }
+    }
     @IsTest static void inlineCommentSave() {
         insert makeReq('Pending');
         Id id = [SELECT Id FROM Approval_Request__c LIMIT 1].Id;

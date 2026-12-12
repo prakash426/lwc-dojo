@@ -5,7 +5,11 @@ export default class SsrProductCatalog extends LightningElement {
   static renderMode = 'light';
   @api category = 'All';
   products = [];
-  get empty() { return this.products.length === 0; }
+  get empty() {
+    return this.products.length === 0;
+  }
   @wire(getProducts, { category: '$category' })
-  wired({ data }) { if (data) this.products = data; }
+  wired({ data }) {
+    if (data) this.products = data;
+  }
 }

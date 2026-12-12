@@ -12,18 +12,19 @@ section (Inspected body vs Snippet-only).
 
 ## 1. Release map
 
-| Release | API | Dates | LWC headline items |
-|---|---|---|---|
-| Winter '26 | v65 | Sandboxes Sep 2025, prod Oct 2025 | `lightning/graphql` module (GA, reads + optional fields), Lightning Out 2.0 GA, LWS Trusted Mode, LWC as local actions in screen flows (`lightning__FlowAction`), Local Dev single-component preview w/ LDS + Apex |
-| Spring '26 | v66 | Sandboxes Jan, prod Feb 2026 | `lwc:on` dynamic events (GA), GraphQL mutations `executeMutation` (GA), complex template expressions (Beta), TypeScript types rollout complete (`@salesforce/lightning-types`, still Developer Preview), `lightning-empty-state` + `lightning-illustration`, nav-to-flow one-liner, Error Console |
-| Summer '26 | v67 | Preview May, prod Jun 2026 | LWC State Management GA, grouped `<details>` zero-JS accordions, faster HMR, LWC Component Preview GA, LWS new distortion batch (blocks `data:` URIs), Release Manager channels (Beta), Apex secure-by-default (user mode, `with sharing` default, `WITH_SECURITY_ENFORCED` deprecated) |
-| Winter '27 | v68 | Rollout Sep–Oct 2026 | Experience Delivery (Beta) discontinued; standard LWR + islands SSR remains. LWS `data:` block enforced everywhere |
+| Release    | API | Dates                             | LWC headline items                                                                                                                                                                                                                                                                                |
+| ---------- | --- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Winter '26 | v65 | Sandboxes Sep 2025, prod Oct 2025 | `lightning/graphql` module (GA, reads + optional fields), Lightning Out 2.0 GA, LWS Trusted Mode, LWC as local actions in screen flows (`lightning__FlowAction`), Local Dev single-component preview w/ LDS + Apex                                                                                |
+| Spring '26 | v66 | Sandboxes Jan, prod Feb 2026      | `lwc:on` dynamic events (GA), GraphQL mutations `executeMutation` (GA), complex template expressions (Beta), TypeScript types rollout complete (`@salesforce/lightning-types`, still Developer Preview), `lightning-empty-state` + `lightning-illustration`, nav-to-flow one-liner, Error Console |
+| Summer '26 | v67 | Preview May, prod Jun 2026        | LWC State Management GA, grouped `<details>` zero-JS accordions, faster HMR, LWC Component Preview GA, LWS new distortion batch (blocks `data:` URIs), Release Manager channels (Beta), Apex secure-by-default (user mode, `with sharing` default, `WITH_SECURITY_ENFORCED` deprecated)           |
+| Winter '27 | v68 | Rollout Sep–Oct 2026              | Experience Delivery (Beta) discontinued; standard LWR + islands SSR remains. LWS `data:` block enforced everywhere                                                                                                                                                                                |
 
 ---
 
 ## 2. LWC API latest (what changed per release)
 
 ### Winter '26 (API v65)
+
 - **New `lightning/graphql` module** for the GraphQL API, incl. support for **optional fields**.
   Snippet: Winter '26 developer guide.
 - **Lightning Out 2.0 GA** (see §8). No Aura wrapper needed; pure LWC via `<lightning-out-application>`.
@@ -35,6 +36,7 @@ section (Inspected body vs Snippet-only).
   Snippet: Winter '26 developer guide.
 
 ### Spring '26 (API v66)
+
 - **`lwc:on` directive (GA).** Pass a plain JS object mapping event names → handlers; LWC rewires
   listeners when the object reference changes. Kills `if:true` handler-switch templates and manual
   `addEventListener/removeEventListener` in `renderedCallback`.
@@ -62,6 +64,7 @@ section (Inspected body vs Snippet-only).
   Inspected: S2-Labs.
 
 ### Summer '26 (API v67)
+
 - **LWC State Management (GA).** Shared state-manager object between components on a page —
   replaces event-ping-pong + server refetch for cross-component sync (e.g. line-item list +
   opportunity summary). Fewer round trips, single source of truth.
@@ -113,7 +116,7 @@ section (Inspected body vs Snippet-only).
     `executeMutation` writes (Spring '26 GA). Single request across relationships, filtering/
     sorting/pagination built in, minimal payloads.
   - OFFLINE still requires **`lightning/uiGraphQLApi`** (v1). Do not "upgrade" offline samples.
-  Inspected: JitendraZaa Mobile Offline guide Aug 2026; DianApps (mutation API).
+    Inspected: JitendraZaa Mobile Offline guide Aug 2026; DianApps (mutation API).
 - Mutation rules: `{ data, errors }` + `errors?.length` check; no child relationships in mutation
   selections; `refreshGraphQL()` after writes.
   Inspected: DianApps.
@@ -162,9 +165,9 @@ Inspected body: JitendraZaa Complete Mobile Offline Guide (updated Aug 2026). Cr
 snippets.
 
 - **Mobile App Plus** (add-on to Salesforce Mobile App, iOS/Android incl. tablets) = Mobile Offline
-  + Mobile App Management (MAM) + custom branding (branding engine shared with Mobile Publisher,
-  but Publisher ≠ App Plus: Publisher builds branded apps from Experience Cloud sites for
-  external users; App Plus is for internal users).
+  - Mobile App Management (MAM) + custom branding (branding engine shared with Mobile Publisher,
+    but Publisher ≠ App Plus: Publisher builds branded apps from Experience Cloud sites for
+    external users; App Plus is for internal users).
 - **Briefcase Builder:** defines primed record sets. Limits: **50,000 records per object (per user)**,
   5 active briefcases/org, 10 top-level object rules/briefcase, related objects up to 3 levels deep,
   ~1,000 page references (priming failures past this can be **silent** — always validate).
@@ -222,7 +225,7 @@ snippets.
   Snippet: Winter '26 dev guide; Summer '26 notes.
 - **Lightning Out 2.0 (Winter '26 GA)** — the supported "LWC outside Salesforce" path:
   LWR-powered, iframe + shadow-DOM isolated, declarative `<lightning-out-application
-  components="…" frontdoor-url="…">` tag, OAuth 2.0 via `/services/oauth2/singleaccess`
+components="…" frontdoor-url="…">` tag, OAuth 2.0 via `/services/oauth2/singleaccess`
   (opaque tokens only — no JWT-bearer, no client-credentials flows), External Client App with
   `web` or `full` scope, CORS allowlist or UI Bridge API server flow, SLDS 1/2 styling-hook
   overrides. Authenticated users only (for now); guest access unsupported (unlike beta).
@@ -234,22 +237,22 @@ snippets.
 
 ## 9. End-of-life / deprecations / mandatory migrations
 
-| Item | Status | Action for samples |
-|---|---|---|
-| Aura framework | **NOT deprecated, no EOL date**; maintenance mode. Migrate new work to LWC | Never scaffold new Aura; show LWC-only patterns |
-| Aura `ui:*` namespace | Deprecated, unsupported since May 2021 | Never reference |
-| Lightning Locker (orig.) | Superseded by LWS; Trusted Mode is the escape hatch | Target LWS; document Trusted Mode only for vetted libs |
-| Lightning Out (beta, Aura) | Replaced by Lightning Out 2.0 GA (Winter '26) | Demo 2.0 only; no Aura wrappers, no session-ID auth |
-| Experience Delivery (Beta) | **Discontinued Winter '27 / Oct 2026** | Remove from all new content; use standard LWR islands SSR |
-| Session IDs in outbound messages | **Removed Feb 16, 2026** | OAuth only |
-| New Connected Apps | Creation disabled by default; **External Client Apps** are the path | ECA in all new integration samples |
-| Triple DES SAML | **Retires Summer '26** | Migrate algorithms now |
-| `WITH_SECURITY_ENFORCED` | Deprecated Summer '26 (v67) | Explicit user/system mode |
-| Apex default modes (v67+) | User mode + `with sharing` defaults | Re-test every `@AuraEnabled` sample at v67 |
-| `lightning/uiGraphQLApi` | Superseded by `lightning/graphql` for new ONLINE work; still REQUIRED offline | Split samples by context |
-| `data:`-URI downloads | **Blocked by LWS at v67** | `blob:` + `URL.createObjectURL` |
-| Synthetic shadow DOM | Unsupported for SSR hydration | Native shadow / light DOM for SSR-able components |
-| `getRecord`-by-layout offline | Unsupported offline | Request explicit field lists |
+| Item                             | Status                                                                        | Action for samples                                        |
+| -------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Aura framework                   | **NOT deprecated, no EOL date**; maintenance mode. Migrate new work to LWC    | Never scaffold new Aura; show LWC-only patterns           |
+| Aura `ui:*` namespace            | Deprecated, unsupported since May 2021                                        | Never reference                                           |
+| Lightning Locker (orig.)         | Superseded by LWS; Trusted Mode is the escape hatch                           | Target LWS; document Trusted Mode only for vetted libs    |
+| Lightning Out (beta, Aura)       | Replaced by Lightning Out 2.0 GA (Winter '26)                                 | Demo 2.0 only; no Aura wrappers, no session-ID auth       |
+| Experience Delivery (Beta)       | **Discontinued Winter '27 / Oct 2026**                                        | Remove from all new content; use standard LWR islands SSR |
+| Session IDs in outbound messages | **Removed Feb 16, 2026**                                                      | OAuth only                                                |
+| New Connected Apps               | Creation disabled by default; **External Client Apps** are the path           | ECA in all new integration samples                        |
+| Triple DES SAML                  | **Retires Summer '26**                                                        | Migrate algorithms now                                    |
+| `WITH_SECURITY_ENFORCED`         | Deprecated Summer '26 (v67)                                                   | Explicit user/system mode                                 |
+| Apex default modes (v67+)        | User mode + `with sharing` defaults                                           | Re-test every `@AuraEnabled` sample at v67                |
+| `lightning/uiGraphQLApi`         | Superseded by `lightning/graphql` for new ONLINE work; still REQUIRED offline | Split samples by context                                  |
+| `data:`-URI downloads            | **Blocked by LWS at v67**                                                     | `blob:` + `URL.createObjectURL`                           |
+| Synthetic shadow DOM             | Unsupported for SSR hydration                                                 | Native shadow / light DOM for SSR-able components         |
+| `getRecord`-by-layout offline    | Unsupported offline                                                           | Request explicit field lists                              |
 
 Inspected: SalesforceBen (Out 2.0, Summer '26 Apex), DianApps (security migrations), JitendraZaa
 (offline limits), lwc.dev (shadow/SSR). Snippet: Aura-EOL roundups (3 consistent: no EOL date),
@@ -260,6 +263,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
 ## 10. What new samples MUST demo vs old patterns to AVOID
 
 ### Must demo (2025–2026 current)
+
 1. `lwc:on` for dynamic event maps (replaces template if-chains + manual listener mgmt).
 2. `executeMutation` CRUD via `lightning/graphql` with `{ data, errors }` + `errors?.length`
    checks and `refreshGraphQL()` after writes; reads via `@wire(graphql)`.
@@ -280,6 +284,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
 14. v67-safe Apex (`with sharing`, user mode, no `WITH_SECURITY_ENFORCED`, no session IDs).
 
 ### Must avoid (outdated / broken / retired)
+
 - Aura wrappers for LWC (incl. Lightning Out beta), new Aura components, any `ui:*` refs.
 - `data:`-URI downloads or `data:` URLs passed through events/links.
 - `getRecord`-by-layout in offline contexts; `lightning/graphql` v2 in offline samples.
@@ -299,6 +304,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
 ## 11. Sources
 
 ### Fully inspected bodies
+
 - https://lwc.dev/guide/wire_adapter (wire rules, OSS-only custom adapters, reads-vs-CUD)
 - https://lwc.dev/guide/ssr (SSR constraints, hydration, shadow-DOM support)
 - https://dianapps.com/blog/salesforce-spring-26-release-developers-guide/ (Spring '26 LWC:
@@ -319,6 +325,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
   commercial tools, page-object/CI playbook)
 
 ### Official pages corroborated via snippets only (direct fetch 403)
+
 - https://developer.salesforce.com/blogs/2025/09/winter26-developers (Winter '26: graphql module,
   local actions, Trusted Mode, Local Dev preview)
 - https://developer.salesforce.com/blogs/2026/01/developers-guide-to-the-spring-26-release
@@ -333,7 +340,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
 - https://developer.salesforce.com/docs/platform/lwc/guide/mcp-testing.html (Beta Jest/UTAM MCP tools)
 - https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-lwctestcasegen.html
 - https://developer.salesforce.com/docs/platform/lwr/guide/lwr-ssr-hydration-experience-cloud.html
-  + `lwr-ssr-components-test.html` (discontinuation notice, ServerRenderable gate, SSR test runner)
+  - `lwr-ssr-components-test.html` (discontinuation notice, ServerRenderable gate, SSR test runner)
 - https://help.salesforce.com/s/articleView?id=release-notes.rn_experiences_builder_sites.htm (Winter '27
   Experience Delivery discontinuation) and rn_lwc_* / rn_apex_* Summer '26 notes (via SalesforceBen links)
 - https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_plus_offline.htm,
@@ -344,6 +351,7 @@ help release notes (Experience Delivery, Out 2.0 auth/limitations).
   discontinuation notice)
 
 ### Unresolved / needs direct verification on developer.salesforce.com
+
 - Exact `lwc:on` GA constraints at v66 (supported targets, SSR interplay) — only secondary samples seen.
 - Winter '26 `lightning/graphql` "optional fields" semantics — snippet-only.
 - Local Dev single-component preview limits and LWC Component Preview GA scope at v67 — snippet-only.
