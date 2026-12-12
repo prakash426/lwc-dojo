@@ -8,8 +8,12 @@
 
 ## Jest
 
-- **`Cannot find module '@salesforce/sfdx-lwc-jest'`:** run `npm install`. Requires Node 18+.
-- **A single project test fails on clone:** check `force-app/test/jest-mocks/` exists and that you are on the right branch; `exercise/*` branches intentionally ship red tests.
+- **`Cannot find module '@salesforce/sfdx-lwc-jest'`:** run `npm install`. Requires Node 20 LTS (minimum 18.18); `nvm use` picks the pinned version.
+- **`sf` installer fails or reports a bad CPU type on Mac:** you downloaded the wrong chip build. About This Mac → "Processor: Intel…" needs the Intel (x64) installer; "Chip: Apple M…" needs Apple Silicon.
+- **Watchman `get-sockname` crash (sandboxed shells):** pass `--watchman=false` through, e.g. `npx sfdx-lwc-jest -- --watchman=false`. Jest falls back to crawling, which is fast enough for this repo.
+- **Coverage shows 0% for all files:** the `collectCoverageFrom` override is broken. It must extend `jestConfig.collectCoverageFrom` from sfdx-lwc-jest (see `jest.config.js`), never a bare `**/*.js` glob.
+- **`wdio: command not found` on `npm run test:ui`:** the UTAM lane is opt-in. Install the runner once (see `docs/testing.md`), then rerun with `TARGET_ORG_URL` set.
+- **A single project test fails on clone:** check `force-app/test/jest-mocks/` exists and that you are on `main`, `develop`, or a `level/*` branch. (Planned `exercise/*` starter branches will intentionally ship red tests; they do not exist yet.)
 
 ## LWC runtime gotchas taught by this repo
 

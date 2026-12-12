@@ -7,7 +7,8 @@
         <lightning-output-field field-name="GrandTotal"></lightning-output-field>
       </lightning-record-view-form>
       <template lwc:if={generating}>
-        <lightning-empty-state header="Generating PDF..." description="Rendering branded template"></lightning-empty-state>
+        <lightning-spinner alternative-text="Generating PDF" size="medium"></lightning-spinner>
+        <p class="slds-text-color_weak">Generating PDF... rendering branded template.</p>
       </template>
       <template lwc:else>
         <lightning-button label="Generate + Email PDF" variant="brand" onclick={handleGenerate}></lightning-button>

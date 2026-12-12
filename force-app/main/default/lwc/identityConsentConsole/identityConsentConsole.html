@@ -7,7 +7,14 @@
           <div key={c.contactId} class="slds-grid slds-gutters slds-p-vertical_x-small slds-border_bottom">
             <div class="slds-col slds-size_1-of-2">{c.contactName} - {c.purpose}</div>
             <div class="slds-col slds-size_1-of-2">
-              <lightning-input type="toggle" label="Opt in" checked={c.optIn} data-id={c.contactId} data-purpose={c.purpose} onchange={handleToggle}></lightning-input>
+              <lightning-input
+                type="toggle"
+                label="Opt in"
+                checked={c.optIn}
+                data-id={c.contactId}
+                data-purpose={c.purpose}
+                onchange={handleToggle}
+              ></lightning-input>
             </div>
           </div>
         </template>

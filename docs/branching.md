@@ -2,19 +2,19 @@
 
 ```text
 project/<nn>-<slug>  -->  level/<name>  -->  develop  -->  main (protected)
-exercise/<nn>-<slug> (starter, TODOs + failing tests; solution lives in project/*)
+exercise/<nn>-<slug> (roadmap: starter, TODOs + failing tests; solution lives in project/*)
 ```
 
-| Branch | Purpose | Protection |
-|---|---|---|
-| `main` | Always deployable. PR from `develop` only, green CI required. | Protected, default |
-| `develop` | Integration branch. PRs from `level/*`. | Protected |
-| `level/beginner` | Level 1 projects 1-9. | Long lived |
-| `level/intermediate` | Level 2 projects 10-18. | Long lived |
-| `level/advanced` | Level 3 projects 19-27. | Long lived |
-| `level/capstone` | Level 4 projects 28-35. | Long lived |
-| `project/<nn>-<slug>` | One solution branch per project, cut from its level branch. | Short lived |
-| `exercise/<nn>-<slug>` | Starter code learners complete. | Short lived |
+| Branch                 | Purpose                                                       | Protection         |
+| ---------------------- | ------------------------------------------------------------- | ------------------ |
+| `main`                 | Always deployable. PR from `develop` only, green CI required. | Protected, default |
+| `develop`              | Integration branch. PRs from `level/*`.                       | Protected          |
+| `level/beginner`       | Level 1 projects 1-9.                                         | Long lived         |
+| `level/intermediate`   | Level 2 projects 10-18.                                       | Long lived         |
+| `level/advanced`       | Level 3 projects 19-27.                                       | Long lived         |
+| `level/capstone`       | Level 4 projects 28-35.                                       | Long lived         |
+| `project/<nn>-<slug>`  | One solution branch per project, cut from its level branch.   | Short lived        |
+| `exercise/<nn>-<slug>` | Planned starter code learners complete (not yet created).     | Short lived        |
 
 ## Flow
 

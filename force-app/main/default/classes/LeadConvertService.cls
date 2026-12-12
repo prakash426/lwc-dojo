@@ -10,6 +10,9 @@ public with sharing class LeadConvertService {
 
   @AuraEnabled
   public static ConvertResult convertLead(Id leadId) {
+    if (leadId == null) {
+      throw new AuraHandledException('Lead Id is required.');
+    }
     Lead l = [SELECT Id, IsConverted FROM Lead WHERE Id = :leadId WITH USER_MODE LIMIT 1];
     if (l.IsConverted) {
       throw new AuraHandledException('Lead is already converted.');

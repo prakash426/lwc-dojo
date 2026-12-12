@@ -5,7 +5,10 @@ public with sharing class RoutingService {
   }
   @AuraEnabled
   public static void routeCase(Id caseId, String skill) {
-    Case c = [SELECT Id, Status FROM Case WHERE Id = :caseId WITH USER_MODE];
+    if (caseId == null) {
+      throw new AuraHandledException('Case Id is required.');
+    }
+    Case c = [SELECT Id, Status FROM Case WHERE Id = :caseId WITH USER_MODE LIMIT 1];
     c.Status = 'Working';
     update as user c;
     EventBus.publish(new Routing_Event__e(CaseId__c = caseId, Skill__c = skill));

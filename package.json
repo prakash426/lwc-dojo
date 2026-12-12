@@ -1,32 +1,34 @@
 {
-  "name": "practicelwc",
+  "name": "lwc-dojo",
   "version": "1.0.0",
-  "description": "PracticeLWC: a 35-project leveled Lightning Web Components curriculum, from first component to architect capstones.",
+  "description": "LWC Dojo: a 35-project leveled Lightning Web Components curriculum, from first component to architect capstones.",
   "license": "MIT",
   "author": "prakash426",
   "repository": {
     "type": "git",
-    "url": "https://github.com/prakash426/practicelwc.git"
+    "url": "https://github.com/prakash426/lwc-dojo.git"
   },
   "scripts": {
-    "lint": "eslint force-app/main/default/lwc --ext .js,.html",
-    "lint:fix": "eslint force-app/main/default/lwc --ext .js,.html --fix",
+    "lint": "eslint force-app/main/default/lwc force-app/test utam",
+    "lint:fix": "eslint force-app/main/default/lwc force-app/test utam --fix",
     "test:unit": "sfdx-lwc-jest -- --coverage",
     "test:watch": "sfdx-lwc-jest -- --watch",
     "test:ui": "wdio run utam/wdio.conf.js",
-    "prettier:verify": "prettier --check \"force-app/**/*.{js,html,css,xml,json}\" \"*.{js,json,md}\" \"docs/**/*.md\"",
-    "prettier:write": "prettier --write \"force-app/**/*.{js,html,css,xml,json}\" \"*.{js,json,md}\" \"docs/**/*.md\"",
-    "org:create": "sf org create scratch --definition-file config/project-scratch-def.json --alias practicelwc --duration-days 14 --set-default",
+    "prettier:verify": "prettier --check \"force-app/**/*.{js,html,css,xml,json}\" \"*.{js,json,md}\" \"docs/**/*.md\" \"docs/**/*.ts\" \"utam/**/*.{js,json}\" \"sites/**/*.html\"",
+    "prettier:write": "prettier --write \"force-app/**/*.{js,html,css,xml,json}\" \"*.{js,json,md}\" \"docs/**/*.md\" \"docs/**/*.ts\" \"utam/**/*.{js,json}\" \"sites/**/*.html\"",
+    "org:create": "sf org create scratch --definition-file config/project-scratch-def.json --alias lwc-dojo --duration-days 14 --set-default",
     "org:push": "sf project deploy start --source-dir force-app",
     "org:open": "sf org open",
-    "org:teardown": "sf org delete scratch --target-org practicelwc --no-prompt"
+    "org:teardown": "sf org delete scratch --target-org lwc-dojo --no-prompt"
   },
   "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.2",
+    "@salesforce/eslint-config-lwc": "^4.1.2",
     "@salesforce/sfdx-lwc-jest": "^7.3.0",
     "eslint": "^9.0.0",
     "prettier": "^3.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.18.0"
   }
 }

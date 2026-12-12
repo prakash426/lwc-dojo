@@ -10,8 +10,8 @@
       </lightning-card>
     </template>
     <template lwc:else>
-      <lightning-illustration variant="no_data:desert" size="small"></lightning-illustration>
-      <p class="slds-text-align_center slds-text-color_weak">No data to display.</p>
+      <lightning-illustration illustration-name="empty:desert" size="small"></lightning-illustration>
+      <p class="slds-text-align_center slds-text-color_weak">{friendlyMessage}</p>
     </template>
   </div>
 </template>

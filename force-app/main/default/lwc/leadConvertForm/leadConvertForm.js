@@ -34,7 +34,7 @@ export default class LeadConvertForm extends NavigationMixin(LightningElement) {
       );
       this[NavigationMixin.Navigate]({
         type: 'standard__recordPage',
-        attributes: { recordId: result.accountId, actionName: 'view' }
+        attributes: { recordId: result.accountId, actionName: 'view' },
       });
     } catch (e) {
       this.error = e;

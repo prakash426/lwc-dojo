@@ -1,11 +1,7 @@
 <template>
   <lightning-card title="Intake List Playground" icon-name="standard:events">
     <div slot="actions">
-      <lightning-button
-        label={modeLabel}
-        onclick={toggleMode}
-        title="Toggle edit/preview mode"
-      ></lightning-button>
+      <lightning-button label={modeLabel} onclick={toggleMode} title="Toggle edit/preview mode"></lightning-button>
     </div>
     <template lwc:if={hasRows}>
       <!-- One template, two handler maps: lwc:on rewires behavior on mode toggle -->
@@ -33,7 +29,7 @@
       <c-empty-state-wrap
         heading="No projects"
         description="Pass recordIds or add sample rows to play."
-        illustration-name="empty:no_data"
+        illustration-name="empty:desert"
       ></c-empty-state-wrap>
     </template>
   </lightning-card>

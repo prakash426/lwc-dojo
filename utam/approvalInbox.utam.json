@@ -1,7 +1,17 @@
 {
+  "root": { "selector": { "css": "c-approval-inbox" } },
   "elements": [
-    { "name": "approveBtn", "selector": { "css": "lightning-button[data-action='approve-row']" }, "type": "clickable" },
-    { "name": "commentBox", "selector": { "css": "lightning-textarea[data-testid='comment']" }, "type": "editable" }
-  ],
-  "root": { "selector": { "css": "c-approval-inbox" } }
+    { "name": "inboxTable", "selector": { "css": "lightning-datatable" }, "type": "basic" },
+    { "name": "emptyState", "selector": { "css": ".empty-state" }, "type": "basic" },
+    {
+      "name": "commentBox",
+      "selector": { "css": "c-approval-action-modal lightning-textarea[data-testid='comment']" },
+      "type": "editable"
+    },
+    {
+      "name": "confirmButton",
+      "selector": { "css": "c-approval-action-modal lightning-button[data-action='confirm']" },
+      "type": "clickable"
+    }
+  ]
 }

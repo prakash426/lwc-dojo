@@ -15,8 +15,8 @@ public with sharing class KnowledgeSearchController {
     if (String.isBlank(term) || term.length() < 2) {
       return new List<ArticleHit>();
     }
-    String sosl = 'FIND :term IN ALL FIELDS RETURNING Knowledge__kav(Id, Title, Summary WHERE PublishStatus = \'Online\' WITH USER_MODE) LIMIT 10';
-    List<List<SObject>> found = Search.query(sosl);
+    String sosl = 'FIND :term IN ALL FIELDS RETURNING Knowledge__kav(Id, Title, Summary WHERE PublishStatus = \'Online\') LIMIT 10';
+    List<List<SObject>> found = Search.query(sosl, AccessLevel.USER_MODE);
     List<ArticleHit> hits = new List<ArticleHit>();
     for (SObject so : found[0]) {
       hits.add(

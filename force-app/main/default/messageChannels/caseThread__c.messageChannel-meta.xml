@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Case Thread</masterLabel>
+    <isExposed>true</isExposed>
+    <description
+  >Streams case resolution thread events (self-help to field fix) to the Case to Resolution capstone.</description>
+    <lightningMessageFields>
+        <fieldName>caseId</fieldName><description>Case Id the event belongs to</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>stage</fieldName><description>Resolution stage label</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

@@ -5,7 +5,8 @@
   "singleQuote": true,
   "trailingComma": "es5",
   "bracketSpacing": true,
+  "plugins": ["@prettier/plugin-xml"],
   "overrides": [
-    { "files": "*.html", "options": { "parser": "lwc" } }
+    { "files": "force-app/**/*.html", "options": { "parser": "lwc" } }
   ]
 }

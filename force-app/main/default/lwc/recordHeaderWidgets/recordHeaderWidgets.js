@@ -7,10 +7,24 @@ export default class RecordHeaderWidgets extends LightningElement {
   @api slaDeadline;
   /** Health score 0-100. Leave blank for the no-data illustration. */
   @api healthScore;
+  _showSla = true;
+  _showHealth = true;
   /** Show the SLA countdown widget. */
-  @api showSla = true;
+  @api
+  get showSla() {
+    return this._showSla;
+  }
+  set showSla(value) {
+    this._showSla = value;
+  }
   /** Show the health score widget. */
-  @api showHealth = true;
+  @api
+  get showHealth() {
+    return this._showHealth;
+  }
+  set showHealth(value) {
+    this._showHealth = value;
+  }
 
   get hasHealth() {
     return this.healthScore !== undefined && this.healthScore !== null && this.healthScore !== '';

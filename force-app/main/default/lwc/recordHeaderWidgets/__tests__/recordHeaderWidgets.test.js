@@ -8,7 +8,7 @@ describe('c-record-header-widgets', () => {
 
   it('renders SLA countdown and health score from props', async () => {
     const el = createElement('c-record-header-widgets', { is: RecordHeaderWidgets });
-    el.slaDeadline = new Date(Date.now() + 3 * 86400000).toISOString();
+    el.slaDeadline = new Date(Date.now() + 3.5 * 86400000).toISOString();
     el.healthScore = 90;
     document.body.appendChild(el);
     await Promise.resolve();

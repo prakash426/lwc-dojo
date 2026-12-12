@@ -10,6 +10,16 @@ private class LeadConvertServiceTest {
   }
 
   @IsTest
+  static void rejectsNullLead() {
+    try {
+      LeadConvertService.convertLead(null);
+      System.assert(false, 'Expected AuraHandledException for null lead');
+    } catch (AuraHandledException e) {
+      System.assert(e.getMessage().contains('required'));
+    }
+  }
+
+  @IsTest
   static void rejectsAlreadyConvertedLead() {
     Lead l = new Lead(LastName = 'Dup', Company = 'DupCo', Status = 'New');
     insert l;

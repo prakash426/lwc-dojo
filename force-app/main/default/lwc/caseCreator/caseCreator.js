@@ -18,7 +18,7 @@ export default class CaseCreator extends NavigationMixin(LightningElement) {
   priorityOptions = [
     { label: 'High', value: 'High' },
     { label: 'Medium', value: 'Medium' },
-    { label: 'Low', value: 'Low' }
+    { label: 'Low', value: 'Low' },
   ];
 
   @wire(MessageContext)
@@ -39,9 +39,15 @@ export default class CaseCreator extends NavigationMixin(LightningElement) {
     this.subscription = undefined;
   }
 
-  handleSubject(e) { this.subject = e.target.value; }
-  handleDescription(e) { this.description = e.target.value; }
-  handlePriority(e) { this.priority = e.target.value; }
+  handleSubject(e) {
+    this.subject = e.target.value;
+  }
+  handleDescription(e) {
+    this.description = e.target.value;
+  }
+  handlePriority(e) {
+    this.priority = e.target.value;
+  }
 
   async handleSubmit() {
     if (!this.subject) return;
@@ -50,7 +56,7 @@ export default class CaseCreator extends NavigationMixin(LightningElement) {
     try {
       const rec = await createRecord({
         apiName: 'Case',
-        fields: { Subject: this.subject, Description: this.description, Priority: this.priority, Origin: 'Web' }
+        fields: { Subject: this.subject, Description: this.description, Priority: this.priority, Origin: 'Web' },
       });
       this.createdId = rec.id;
       this.dispatchEvent(new ShowToastEvent({ title: 'Case created', variant: 'success' }));
@@ -71,7 +77,7 @@ export default class CaseCreator extends NavigationMixin(LightningElement) {
   handleOpen() {
     this[NavigationMixin.Navigate]({
       type: 'standard__recordPage',
-      attributes: { recordId: this.createdId, actionName: 'view' }
+      attributes: { recordId: this.createdId, actionName: 'view' },
     });
   }
 }
