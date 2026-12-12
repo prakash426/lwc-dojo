@@ -21,10 +21,26 @@ jobs:
       - run: npm run lint
       - run: npm run test:unit
 
+  # The `secrets` context is not allowed in a job-level `if`, so this tiny
+  # gate job reads the secret in a step (allowed) and publishes the decision
+  # for the deploy job below.
+  check-deploy:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.gate.outputs.enabled }}
+    steps:
+      - id: gate
+        run: |
+          if [ -n "${{ secrets.DEVHUB_SFDX_AUTH_URL }}" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy-scratch:
     runs-on: ubuntu-latest
-    needs: lint-and-test
-    if: ${{ secrets.DEVHUB_SFDX_AUTH_URL != '' }}
+    needs: [lint-and-test, check-deploy]
+    if: needs.check-deploy.outputs.enabled == 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
