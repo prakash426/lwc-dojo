@@ -1,8 +1,8 @@
 // Compiled output of typedDataGrid.ts (tsc). Deploy this file; do not deploy .ts.
 import { LightningElement, api } from 'lwc';
 export default class TypedDataGrid extends LightningElement {
-  objectApiName = 'Account';
-  columns = [];
+  @api objectApiName = 'Account';
+  @api columns = [];
   rows = [];
   searchKey = '';
   handleSearch(event) {
@@ -13,6 +13,12 @@ export default class TypedDataGrid extends LightningElement {
   get filteredRows() {
     const k = (this.searchKey ?? '').toLowerCase();
     if (!k) return this.rows;
-    return this.rows.filter(r => Object.values(r).some(v => String(v ?? '').toLowerCase().includes(k)));
+    return this.rows.filter((r) =>
+      Object.values(r).some((v) =>
+        String(v ?? '')
+          .toLowerCase()
+          .includes(k)
+      )
+    );
   }
 }

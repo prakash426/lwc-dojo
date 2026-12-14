@@ -1,11 +1,7 @@
 import { createElement } from '@lwc/engine-dom';
 import LeadConvertForm from 'c/leadConvertForm';
 
-jest.mock(
-  '@salesforce/apex/LeadConvertService.convertLead',
-  () => ({ default: jest.fn() }),
-  { virtual: true }
-);
+jest.mock('@salesforce/apex/LeadConvertService.convertLead', () => ({ default: jest.fn() }), { virtual: true });
 const convertLead = require('@salesforce/apex/LeadConvertService.convertLead').default;
 
 describe('c-lead-convert-form', () => {
@@ -25,6 +21,9 @@ describe('c-lead-convert-form', () => {
     await Promise.resolve();
     await Promise.resolve();
     expect(convertLead).toHaveBeenCalledWith({ leadId: '00Q1' });
+    expect(toastHandler).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: expect.objectContaining({ title: 'Lead converted' }) })
+    );
   });
 
   it('shows the error panel when conversion fails', async () => {

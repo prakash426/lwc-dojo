@@ -16,21 +16,37 @@ export default class ProjectIntakeWizard extends NavigationMixin(LightningElemen
   statusOptions = [
     { label: 'New', value: 'New' },
     { label: 'In Progress', value: 'In Progress' },
-    { label: 'Blocked', value: 'Blocked' }
+    { label: 'Blocked', value: 'Blocked' },
   ];
 
-  get isStep1() { return this.step === '1'; }
-  get isStep2() { return this.step === '2'; }
-  get isStep3() { return this.step === '3'; }
-  get canGoBack() { return this.step !== '1' && !this.createdId; }
-  get canGoNext() { return this.step !== '3'; }
+  get isStep1() {
+    return this.step === '1';
+  }
+  get isStep2() {
+    return this.step === '2';
+  }
+  get isStep3() {
+    return this.step === '3';
+  }
+  get canGoBack() {
+    return this.step !== '1' && !this.createdId;
+  }
+  get canGoNext() {
+    return this.step !== '3';
+  }
   get budgetDisplay() {
     return this.budget ? formatCurrency(this.budget) : 'Not set';
   }
 
-  handleName(e) { this.name = e.target.value; }
-  handleStatus(e) { this.status = e.target.value; }
-  handleBudget(e) { this.budget = e.target.value === '' ? undefined : Number(e.target.value); }
+  handleName(e) {
+    this.name = e.target.value;
+  }
+  handleStatus(e) {
+    this.status = e.target.value;
+  }
+  handleBudget(e) {
+    this.budget = e.target.value === '' ? undefined : Number(e.target.value);
+  }
 
   validateStep() {
     const inputs = [...this.template.querySelectorAll('lightning-input, lightning-combobox')];
@@ -59,7 +75,7 @@ export default class ProjectIntakeWizard extends NavigationMixin(LightningElemen
     try {
       const rec = await createRecord({
         apiName: 'Project__c',
-        fields: { Name: this.name.trim(), Status__c: this.status, Budget__c: this.budget }
+        fields: { Name: this.name.trim(), Status__c: this.status, Budget__c: this.budget },
       });
       this.createdId = rec.id;
       this.dispatchEvent(new ShowToastEvent({ title: 'Project created', variant: 'success' }));
@@ -75,7 +91,7 @@ export default class ProjectIntakeWizard extends NavigationMixin(LightningElemen
       new ShowToastEvent({
         title: 'Files attached',
         message: `${event.detail.files.length} file(s)`,
-        variant: 'success'
+        variant: 'success',
       })
     );
   }
@@ -83,7 +99,7 @@ export default class ProjectIntakeWizard extends NavigationMixin(LightningElemen
   handleOpen() {
     this[NavigationMixin.Navigate]({
       type: 'standard__recordPage',
-      attributes: { recordId: this.createdId, actionName: 'view' }
+      attributes: { recordId: this.createdId, actionName: 'view' },
     });
   }
 }

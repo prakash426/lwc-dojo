@@ -3,11 +3,29 @@
     <div class="slds-p-horizontal_medium">
       <lightning-emp-api channel={channel} onmessage={handleEvent}></lightning-emp-api>
       <div class="slds-grid slds-gutters slds-m-bottom_small">
-        <div class="slds-col"><lightning-tile label="Bot" description={stats.bot}></lightning-tile></div>
-        <div class="slds-col"><lightning-tile label="Console" description={stats.console}></lightning-tile></div>
-        <div class="slds-col"><lightning-tile label="Portal" description={stats.portal}></lightning-tile></div>
+        <div class="slds-col">
+          <lightning-tile label="Bot" type="media">
+            <p class="slds-text-heading_medium" data-channel="bot">{stats.bot}</p>
+          </lightning-tile>
+        </div>
+        <div class="slds-col">
+          <lightning-tile label="Console" type="media">
+            <p class="slds-text-heading_medium" data-channel="console">{stats.console}</p>
+          </lightning-tile>
+        </div>
+        <div class="slds-col">
+          <lightning-tile label="Portal" type="media">
+            <p class="slds-text-heading_medium" data-channel="portal">{stats.portal}</p>
+          </lightning-tile>
+        </div>
       </div>
-      <lightning-datatable key-field="Id" data={queue} columns={columns}></lightning-datatable>
+      <lightning-datatable
+        key-field="Id"
+        data={queue}
+        columns={columns}
+        onrowaction={handleRowAction}
+        hide-checkbox-column
+      ></lightning-datatable>
     </div>
   </lightning-card>
 </template>

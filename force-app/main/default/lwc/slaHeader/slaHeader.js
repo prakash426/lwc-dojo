@@ -3,38 +3,47 @@ import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService
 import AGENT_CHANNEL from '@salesforce/messageChannel/Agent_Message__c';
 
 export default class SlaHeader extends LightningElement {
-    @api recordId;
-    remaining = '--:--';
-    subscription;
-    timer;
+  _caseId;
+  remaining = '--:--';
+  subscription;
+  timer;
 
-    @wire(MessageContext) messageContext;
+  @api
+  get recordId() {
+    return this._caseId;
+  }
+  set recordId(value) {
+    this._caseId = value;
+  }
 
-    connectedCallback() {
-        this.subscription = subscribe(this.messageContext, AGENT_CHANNEL, (msg) => {
-            if (msg.kind === 'case-selected' && msg.recordId) {
-                this.recordId = msg.recordId;
-                this.restart();
-            }
-        });
+  @wire(MessageContext) messageContext;
+
+  connectedCallback() {
+    this.subscription = subscribe(this.messageContext, AGENT_CHANNEL, (msg) => {
+      if (msg.kind === 'case-selected' && msg.recordId) {
+        this._caseId = msg.recordId;
         this.restart();
-    }
+      }
+    });
+    this.restart();
+  }
 
-    disconnectedCallback() {
-        if (this.subscription) unsubscribe(this.subscription);
-        if (this.timer) clearInterval(this.timer);
-    }
+  disconnectedCallback() {
+    if (this.subscription) unsubscribe(this.subscription);
+    if (this.timer) clearInterval(this.timer);
+  }
 
-    restart() {
-        if (this.timer) clearInterval(this.timer);
-        let secs = 30 * 60;
-        const tick = () => {
-            secs = Math.max(0, secs - 1);
-            const m = String(Math.floor(secs / 60)).padStart(2, '0');
-            const s = String(secs % 60).padStart(2, '0');
-            this.remaining = `${m}:${s}`;
-        };
-        tick();
-        this.timer = setInterval(tick, 1000);
-    }
+  restart() {
+    if (this.timer) clearInterval(this.timer);
+    let secs = 30 * 60;
+    const tick = () => {
+      secs = Math.max(0, secs - 1);
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      this.remaining = `${m}:${s}`;
+    };
+    tick();
+    // eslint-disable-next-line @lwc/lwc/no-async-operation -- countdown requires a 1s timer
+    this.timer = setInterval(tick, 1000);
+  }
 }

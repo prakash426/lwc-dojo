@@ -45,7 +45,12 @@
             onuploadfinished={handleUploadFinished}
             multiple
           ></lightning-file-upload>
-          <lightning-button label="Open Project" variant="brand" onclick={handleOpen} class="slds-m-top_small"></lightning-button>
+          <lightning-button
+            label="Open Project"
+            variant="brand"
+            onclick={handleOpen}
+            class="slds-m-top_small"
+          ></lightning-button>
         </template>
       </template>
 
@@ -65,7 +70,12 @@
             <span></span>
           </template>
           <template lwc:else>
-            <lightning-button label="Submit" variant="brand" onclick={handleSubmit} disabled={isBusy}></lightning-button>
+            <lightning-button
+              label="Submit"
+              variant="brand"
+              onclick={handleSubmit}
+              disabled={isBusy}
+            ></lightning-button>
           </template>
         </template>
       </div>

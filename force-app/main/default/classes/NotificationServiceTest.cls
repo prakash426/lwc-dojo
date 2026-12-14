@@ -16,4 +16,12 @@ private class NotificationServiceTest {
             System.assert(ex.getMessage().contains('recipient'));
         }
     }
+    @IsTest static void unknownTypeThrowsCleanly() {
+        try {
+            NotificationService.sendNotification('No_Such_Type', 't', 'b', null, new Set<Id>{ UserInfo.getUserId() });
+            System.assert(false, 'expected exception');
+        } catch (AuraHandledException ex) {
+            System.assert(ex.getMessage().contains('Unknown notification type'));
+        }
+    }
 }

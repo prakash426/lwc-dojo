@@ -6,7 +6,7 @@ import { downloadCsv, formatCurrency } from 'c/utilsLib';
 const COLUMNS = [
   { label: 'Name', fieldName: 'Name', type: 'text' },
   { label: 'Status', fieldName: 'Status__c', type: 'text' },
-  { label: 'Budget', fieldName: 'Budget__c', type: 'currency' }
+  { label: 'Budget', fieldName: 'Budget__c', type: 'currency' },
 ];
 
 export default class DownloadCenter extends LightningElement {
@@ -38,7 +38,7 @@ export default class DownloadCenter extends LightningElement {
     const rows = this.projects.map((p) => ({
       Name: p.Name,
       Status__c: p.Status__c,
-      Budget__c: p.Budget__c ?? ''
+      Budget__c: p.Budget__c ?? '',
     }));
     // LWS-clean: Blob + object URL. data: URIs fail silently at v67.
     downloadCsv(rows, COLUMNS, 'projects.csv');
@@ -46,7 +46,7 @@ export default class DownloadCenter extends LightningElement {
       new ShowToastEvent({
         title: 'Export started',
         message: `${rows.length} project(s) exported.`,
-        variant: 'success'
+        variant: 'success',
       })
     );
   }

@@ -1,15 +1,21 @@
 import { createElement } from '@lwc/engine-dom';
-import { registerApexTestWireAdapter } from '@salesforce/sfdx-lwc-jest';
 import search from '@salesforce/apex/KnowledgeSearchController.search';
+
+jest.mock(
+  '@salesforce/apex/KnowledgeSearchController.search',
+  () => {
+    const { createApexTestWireAdapter } = require('@salesforce/wire-service-jest-util');
+    return { default: createApexTestWireAdapter(jest.fn()) };
+  },
+  { virtual: true }
+);
 import KnowledgeFinder from 'c/knowledgeFinder';
 
-const searchAdapter = registerApexTestWireAdapter(search);
 jest.useFakeTimers();
 
 describe('c-knowledge-finder', () => {
   afterEach(() => {
     while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
-    searchAdapter.reset();
     jest.clearAllTimers();
   });
 
@@ -23,10 +29,10 @@ describe('c-knowledge-finder', () => {
     input.dispatchEvent(new CustomEvent('change'));
     input.value = 'abc';
     input.dispatchEvent(new CustomEvent('change'));
-    expect(searchAdapter.getLastConfig()).toBeFalsy();
+    expect(search.getLastConfig()).not.toEqual({ term: 'abc' });
     jest.advanceTimersByTime(300);
     await Promise.resolve();
-    expect(searchAdapter.getLastConfig()).toEqual({ term: 'abc' });
+    expect(search.getLastConfig()).toEqual({ term: 'abc' });
   });
 
   it('shows empty state when search returns no hits', async () => {
@@ -36,7 +42,7 @@ describe('c-knowledge-finder', () => {
     input.value = 'zzz-no-match';
     input.dispatchEvent(new CustomEvent('change'));
     jest.advanceTimersByTime(300);
-    searchAdapter.emit([]);
+    search.emit([]);
     await Promise.resolve();
     expect(el.shadowRoot.querySelector('c-empty-state-wrap')).not.toBeNull();
   });

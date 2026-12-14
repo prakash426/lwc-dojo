@@ -8,7 +8,10 @@ public with sharing class FileHubService {
   }
   @AuraEnabled
   public static String downloadFile(Id docId) {
-    ContentVersion cv = [SELECT VersionData FROM ContentVersion WHERE ContentDocumentId = :docId AND IsLatest = true WITH USER_MODE LIMIT 1];
-    return EncodingUtil.base64Encode(cv.VersionData);
+    List<ContentVersion> rows = [SELECT VersionData FROM ContentVersion WHERE ContentDocumentId = :docId AND IsLatest = true WITH USER_MODE LIMIT 1];
+    if (rows.isEmpty()) {
+      throw new AuraHandledException('File not found or no access.');
+    }
+    return EncodingUtil.base64Encode(rows[0].VersionData);
   }
 }

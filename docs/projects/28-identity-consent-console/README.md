@@ -7,8 +7,9 @@ Business scenario R1: privacy officer manages consent across brands at scale.
 Persona: platform architect + privacy officer.
 
 ## Architecture
+
 - LWC `identityConsentConsole`: brand picker, consent toggle matrix (per Contact x purpose), Shield event-log viewer.
-- Writes via `executeMutation` (UI API) so consent changes work without custom Apex writes; reads/audit via Apex `ConsentService` (with sharing, user mode).
+- Reads plus audit via Apex `ConsentService` (with sharing, user mode); toggles persist through `ConsentService.logIdentityEvent`, which writes the audit row.
 - Brand segregation enforced in Apex (brand filter on every query) + verified by sharing tests.
 - CSP-safe: no inline scripts, SLDS styling hooks only.
 
@@ -16,12 +17,9 @@ Persona: platform architect + privacy officer.
 sequenceDiagram
 participant U as Privacy Officer
 participant C as identityConsentConsole
-participant G as executeMutation (UI API)
 participant A as ConsentService (Apex)
 participant DB as Consent__c / Identity_Event__c
 U->>C: Toggle consent (brand B, Marketing)
-C->>G: update Consent__c OptIn=false
-G-->>C: {data, errors}
 C->>A: logIdentityEvent(contactId, purpose, action)
 A->>DB: insert Identity_Event__c (user mode)
 A-->>C: audit id
@@ -29,7 +27,25 @@ C->>A: getConsents(brand)
 A->>DB: SELECT ... WHERE Brand__c=:brand (user mode)
 ```
 
+## Tasks
+
+- [ ] Switch brands and load the per-contact consent matrix.
+- [ ] Toggle opt-in/out with toast confirmation.
+- [ ] Verify every change lands an audit row in `Identity_Event__c`.
+- [ ] Verify brand B admins see zero brand A rows.
+
 ## Acceptance
+
 - Consent change audits to Identity_Event__c.
 - Brand B admin cannot see brand A data (Apex sharing tests).
 - Jest covers toggle matrix (opt-in/out/error).
+
+## Stretch goals
+
+- Add consent-purpose versioning with history.
+- Add a Shield event-log viewer panel.
+
+## Demo
+
+Record brand switch plus toggle as
+`images/demo/level-4-identity-consent-console.gif` (placeholder until then).
